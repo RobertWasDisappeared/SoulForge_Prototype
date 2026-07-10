@@ -20,6 +20,8 @@ public class PlayerMovement : MonoBehaviour
             moveInput.y
         );
 
+        direction = direction.normalized;
+
         transform.Translate(
             direction * moveSpeed * Time.deltaTime
         );
