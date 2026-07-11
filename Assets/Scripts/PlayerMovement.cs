@@ -6,6 +6,12 @@ public class PlayerMovement : MonoBehaviour
     public float moveSpeed = 5f;
 
     private Vector2 moveInput;
+    private CharacterController controller;
+
+    void Start()
+    {
+        controller = GetComponent<CharacterController>();
+    }
 
     public void OnMove(InputValue value)
     {
@@ -22,7 +28,7 @@ public class PlayerMovement : MonoBehaviour
 
         direction = direction.normalized;
 
-        transform.Translate(
+        controller.Move(
             direction * moveSpeed * Time.deltaTime
         );
     }
